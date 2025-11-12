@@ -1,0 +1,39 @@
+import sys
+import random
+
+
+def generate_expression():
+    """Génère une expression aléatoire"""
+    # Générer deux nombres entre 1 et 1000
+    num1 = random.randint(1, 1000)
+    num2 = random.randint(1, 1000)
+    
+    # Choisir une opération aléatoire
+    operators = ['+', '-', '*', '/']
+    operator = random.choice(operators)
+    
+    return f"{num1}{operator}{num2}"
+
+
+def main():
+    """Point d'entrée principal"""
+    # Vérifier qu'un argument est fourni
+    if len(sys.argv) != 2:
+        print("Usage: ./generator <nombre_expressions>", file=sys.stderr)
+        sys.exit(1)
+    
+    try:
+        count = int(sys.argv[1])
+        if count < 0:
+            raise ValueError
+    except ValueError:
+        print("Erreur: l'argument doit être un entier positif", file=sys.stderr)
+        sys.exit(1)
+    
+    # Générer et afficher les expressions
+    for _ in range(count):
+        print(generate_expression())
+
+
+if __name__ == "__main__":
+    main()
