@@ -4,7 +4,7 @@ import re
 
 def parse_expression(expr):
     expr = expr.strip()
-    pattern = r'^(\d+\.?\d*)\s*([+\-*])\s*(\d+\.?\d*)$'
+    pattern = r'^(\d+\.?\d*)\s*([+\-*/])\s*(\d+\.?\d*)$'
     match = re.match(pattern, expr)
     if not match:
         raise SyntaxError(f'Erreur de syntaxe pour le calcul: "{expr}"')
@@ -17,6 +17,10 @@ def calculate(num1, operator, num2):
         return num1 - num2
     elif operator == '*':
         return num1 * num2
+    elif operator == '/':
+        if num2 == 0:
+            raise ZeroDivisionError("Division par zéro")
+        return num1 / num2
 
 def format_result(result):
     if result == int(result):
@@ -28,7 +32,7 @@ def process_line(line):
         num1, operator, num2 = parse_expression(line)
         result = calculate(num1, operator, num2)
         return format_result(result), None
-    except SyntaxError as e:
+    except ZeroDivisionError as e:
         return None, str(e)
 
 def main():
